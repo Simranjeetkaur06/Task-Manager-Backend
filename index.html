@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Primetrade - Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #2c2c54;
+        }
+        .container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; margin-bottom: 20px; color: #2c2c54; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f0f2f5;
+            border: 1px solid #d0d0e8;
+            border-radius: 8px;
+            color: #2c2c54;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .btn-login { background: #2c2c54; color: white; }
+        .btn-login:hover { background: #3d3d7a; }
+        .btn-register { background: #4a4a8a; color: white; }
+        .btn-register:hover { background: #5a5a9a; }
+        .message {
+            text-align: center;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .success { background: #e8f5e9; color: #2e7d32; }
+        .error { background: #fce4ec; color: #c62828; }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: #f0f2f5;
+            border-radius: 8px;
+            padding: 4px;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+            color: #2c2c54;
+            font-weight: bold;
+        }
+        .tab.active {
+            background: #2c2c54;
+            color: white;
+        }
+    </style>
+
+</head>
+<body>
+<div class="container">
+    <h2>🔐 Primetrade.ai</h2>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('login')">Login</div>
+        <div class="tab" onclick="showTab('register')">Register</div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" />
+        <input type="password" id="loginPassword" placeholder="Password" />
+        <button class="btn-login" onclick="login()">Login</button>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" style="display:none">
+        <input type="text" id="regName" placeholder="Full Name" />
+        <input type="email" id="regEmail" placeholder="Email" />
+        <input type="password" id="regPassword" placeholder="Password" />
+        <select id="regRole" style="width:100%;padding:12px;
+                    margin:8px 0;background:#0f3460;border:none;
+                    border-radius:5px;color:white;font-size:14px;">
+            <option value="USER">User</option>
+            <option value="ADMIN">Admin</option>
+        </select>
+        <button class="btn-register" onclick="register()">Register</button>
+    </div>
+
+    <div id="message" class="message" style="display:none"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
